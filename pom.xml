@@ -5,18 +5,20 @@
 	<parent>
 		<groupId>org.jenkins-ci.plugins</groupId>
 		<artifactId>plugin</artifactId>
-		<version>3.2</version>
+		<version>5.21</version>
+		<relativePath />
 	</parent>
 
 	<properties>
-		<java.level>8</java.level>
-		<jenkins.version>2.7.4</jenkins.version>
+		<!-- https://www.jenkins.io/doc/developer/plugin-development/choosing-jenkins-baseline/ -->
+		<jenkins.baseline>2.479</jenkins.baseline>
+		<jenkins.version>${jenkins.baseline}.3</jenkins.version>
 		<findbugs.failOnError>false</findbugs.failOnError>
 		<maven.javadoc.skip>true</maven.javadoc.skip>
-		<changelog>1.96.1</changelog>
-		<violations-maven.version>1.50.7</violations-maven.version>
-		<violations-lib>1.156.3</violations-lib>
-		<violation-comments-lib>1.83.1</violation-comments-lib>
+		<changelog>2.5.7</changelog>
+		<violations-maven.version>3.5.1</violations-maven.version>
+		<violations-lib>3.0.5</violations-lib>
+		<violation-comments-lib>1.84.3</violation-comments-lib>
 		<fmt>2.9</fmt>
 	</properties>
 
@@ -24,7 +26,6 @@
 	<version>1.97-SNAPSHOT</version>
 	<packaging>hpi</packaging>
 	<name>Jenkins Violation Comments to GitHub Plugin</name>
-	<description>Finds violations reported by code analyzers and comments GitHub pull requests with them.</description>
 	<url>https://github.com/jenkinsci/violation-comments-to-github-plugin</url>
 
 	<licenses>
@@ -53,6 +54,18 @@
 		<url>https://github.com/jenkinsci/${project.artifactId}-plugin</url>
 		<tag>HEAD</tag>
 	</scm>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>io.jenkins.tools.bom</groupId>
+				<artifactId>bom-${jenkins.baseline}.x</artifactId>
+				<version>5054.v620b_5d2b_d5e6</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 
 	<repositories>
 		<repository>
@@ -184,17 +197,21 @@ Changelog of Violation Comments to GitHub plugin for Jenkins.
 		<dependency>
 			<groupId>org.jenkins-ci.plugins</groupId>
 			<artifactId>credentials</artifactId>
-			<version>2.1.4</version>
 		</dependency>
 		<dependency>
 			<groupId>org.jenkins-ci.plugins</groupId>
 			<artifactId>plain-credentials</artifactId>
-			<version>1.2</version>
 		</dependency>
 		<dependency>
 			<groupId>se.bjurr.violations</groupId>
 			<artifactId>violation-comments-to-github-lib</artifactId>
 			<version>${violation-comments-lib}</version>
+			<exclusions>
+				<exclusion>
+					<groupId>org.slf4j</groupId>
+					<artifactId>slf4j-api</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 		<dependency>
 			<groupId>se.bjurr.violations</groupId>
@@ -204,19 +221,17 @@ Changelog of Violation Comments to GitHub plugin for Jenkins.
 		<dependency>
 			<groupId>org.jenkins-ci.plugins</groupId>
 			<artifactId>structs</artifactId>
-			<version>1.10</version>
 		</dependency>
 
 		<dependency>
 			<groupId>uk.co.jemos.podam</groupId>
 			<artifactId>podam</artifactId>
-			<version>6.0.2.RELEASE</version>
+			<version>7.2.11.RELEASE</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-aop</artifactId>
-			<version>4.1.6.RELEASE</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>

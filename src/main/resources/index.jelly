@@ -1,0 +1,4 @@
+<?jelly escape-by-default='true'?>
+<div>
+Finds violations reported by code analyzers and comments GitHub pull requests with them.
+</div>

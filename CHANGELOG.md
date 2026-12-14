@@ -1,5 +1,19 @@
 # Violation Comments to GitHub changelog
 Changelog of Violation Comments to GitHub plugin for Jenkins.
+## Unreleased
+### No issue
+
+**chore: ci**
+
+
+[347fca58da19a89](https://github.com/jenkinsci/violation-comments-to-github-plugin/commit/347fca58da19a89) Tomas Bjerre *2026-12-14 09:43:57*
+
+**feat: stepping violations-lib**
+
+
+[ffeadf2277c5d78](https://github.com/jenkinsci/violation-comments-to-github-plugin/commit/ffeadf2277c5d78) Tomas Bjerre *2023-03-26 14:35:34*
+
+
 ## 1.96
 ### No issue
 
